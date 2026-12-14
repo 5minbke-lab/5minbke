@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7f2">
+  <meta name="description" content="Quick, affordable and beginner-friendly recipes for students, beginners and busy people.">
+
+  <title>5 Min Bke | Good food. Less time.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <!-- ADVERTISE PAGE STYLING -->
+  <style>
+    .advertise-section {
+      background: #fff7f2;
+    }
+
+    .enquiry-form {
+      max-width: 650px;
+      margin: 40px auto 0;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .enquiry-form label {
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .enquiry-form input,
+    .enquiry-form select,
+    .enquiry-form textarea {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #eadfd9;
+      border-radius: 12px;
+      font: inherit;
+      background: #fffdfb;
+      color: #333;
+      outline: none;
+    }
+
+    .enquiry-form input:focus,
+    .enquiry-form select:focus,
+    .enquiry-form textarea:focus {
+      border-color: #d47791;
+    }
+
+    .enquiry-form textarea {
+      resize: vertical;
+    }
+
+    .enquiry-form button {
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .enquiry-form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header" id="home">
+    <div class="container nav-wrap">
+
+      <a class="brand" href="#home" aria-label="5 Min Bke home">
+        <img src="logo.jpg" alt="5 Min Bke cupcake logo">
+        <span>5 Min <b>Bke</b></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#advertise">Advertise</a>
+        <a class="nav-cta" href="#recipes">Explore recipes <span>→</span></a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> EASY COOKING STARTS HERE</span>
+
+          <h1>Good food.<br><em>Less time.</em><br>No big kitchen.</h1>
+
+          <p>Hungry but don't want a complicated recipe? Find simple, affordable meals made for students, beginners and busy days.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#recipes">Explore recipes <span>→</span></a>
+            <a class="button button-light" href="#how">How it works</a>
+          </div>
+
+          <div class="hero-note"><span>♥</span> Simple ingredients. Happy cooking.</div>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-blob"></div>
+          <div class="hero-food food-main" aria-label="Illustration of a toast meal">🥪</div>
+          <div class="floating-note note-top">Quick & easy ✨</div>
+          <div class="floating-note note-bottom">Made for real life ♡</div>
+          <div class="food-sticker sticker-one">🍓</div>
+          <div class="food-sticker sticker-two">🥑</div>
+        </div>
+
+      </div>
+      <div class="hero-wave"></div>
+    </section>
+
+<section class="sponsor-banner">
+  <div class="container">
+    <img src="sponsored.jpg"
+         alt="5 Min Bke Sponsor Advertisement">
+  </div>
+</section>
+
+    <!-- RECIPES SECTION -->
+    <section class="recipe-section section-pad" id="recipes">
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">A LITTLE SOMETHING FOR EVERY CRAVING</span>
+            <h2>Beat the hunger.<br><em>Keep it simple.</em></h2>
+          </div>
+          <p>Easy ideas, everyday ingredients and clear steps. Pick something delicious and get started.</p>
+        </div>
+
+        <div class="recipe-tools">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="recipeSearch" placeholder="Search recipes or ingredients..." aria-label="Search recipes or ingredients">
+            <kbd>SEARCH</kbd>
+          </label>
+
+          <div class="filter-row" id="categoryFilters" aria-label="Filter recipes by category">
+            <button class="filter-chip active" data-category="All">All</button>
+            <button class="filter-chip" data-category="Breakfast">Breakfast</button>
+            <button class="filter-chip" data-category="Lunch">Lunch</button>
+            <button class="filter-chip" data-category="Snacks">Snacks</button>
+            <button class="filter-chip" data-category="Dinner">Dinner</button>
+          </div>
+        </div>
+
+        <div class="results-line">
+          <span id="resultsCount">8 recipes</span>
+          <button id="showFavourites" class="text-button" aria-pressed="false">♡ Show favourites</button>
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid"></div>
+
+        <p class="empty-state" id="emptyState" hidden>No recipes found. Try another name or ingredient.</p>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section section-pad" id="how">
+      <div class="container">
+
+        <div class="center-heading">
+          <span class="eyebrow">NO CHEF SKILLS REQUIRED</span>
+          <h2>Three steps. <em>That's it.</em></h2>
+          <p>Cooking something tasty doesn't have to be complicated.</p>
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step-card">
+            <div class="step-icon">🔎</div>
+            <span class="step-number">01</span>
+            <h3>Pick your recipe.</h3>
+            <p>Find something that matches your mood, time and ingredients.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon">🥕</div>
+            <span class="step-number">02</span>
+            <h3>Check your ingredients.</h3>
+            <p>Get everything ready before you start. No fancy shopping needed.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon">🍳</div>
+            <span class="step-number">03</span>
+            <h3>Cook and enjoy.</h3>
+            <p>Follow the simple steps, take your time and enjoy your meal.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMER SECTION -->
+    <section class="timer-section section-pad" id="timer">
+      <div class="container timer-card">
+
+        <div class="timer-copy">
+          <span class="eyebrow">A LITTLE HELP IN THE KITCHEN</span>
+          <h2>Time it <em>just right.</em></h2>
+          <p>Set a countdown for your cooking. Stay nearby and check your food as it cooks.</p>
+
+          <div class="timer-inputs">
+            <label>Minutes
+              <input id="minutesInput" type="number" min="0" max="99" value="5" inputmode="numeric">
+            </label>
+            <span>:</span>
+            <label>Seconds
+              <input id="secondsInput" type="number" min="0" max="59" value="0" inputmode="numeric">
+            </label>
+          </div>
+
+          <div class="timer-buttons">
+            <button class="button button-primary" id="startTimer">Start</button>
+            <button class="button button-light" id="pauseTimer">Pause</button>
+            <button class="button button-outline" id="resetTimer">Reset</button>
+          </div>
+
+          <p class="timer-message" id="timerMessage" aria-live="polite">Ready when you are.</p>
+        </div>
+
+        <div class="timer-display-wrap">
+          <div class="timer-circle">
+            <div>
+              <span id="timerDisplay">05:00</span>
+              <small>MIN : SEC</small>
+            </div>
+          </div>
+          <span class="timer-spark">✦</span>
+          <span class="timer-heart">♡</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section section-pad" id="about">
+      <div class="container about-grid">
+
+        <div class="about-art">
+          <div class="about-plate">🍜</div>
+          <span class="about-doodle">♡</span>
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow">A SMALL IDEA WITH A BIG APPETITE</span>
+          <h2>Cooking should feel <em>easy.</em></h2>
+
+          <p>5 Min Bke is here for students, bachelors, people living alone, beginners and anyone with a busy day. We believe you don't need expensive ingredients or a big kitchen to make something enjoyable.</p>
+
+          <p>Our recipes keep things simple with everyday ingredients, clear instructions and realistic cooking times. Start with what you have and learn one meal at a time.</p>
+
+          <a class="button button-primary" href="#recipes">Find your next meal →</a>
+        </div>
+
+      </div>
+    </section>
+
+
+<!-- ADVERTISE WITH US / ENQUIRY PAGE -->
+<section class="advertise-section section-pad" id="advertise">
+
+  <div class="container">
+
+    <div class="center-heading">
+      <span class="eyebrow">LET'S WORK TOGETHER</span>
+
+      <h2>Advertise with <em>5 Min Bke.</em></h2>
+
+      <p>
+        Want to collaborate, advertise or discuss a
+        business opportunity? Send us an enquiry!
+      </p>
+
+      <p style="margin-top:20px;">
+        Business email:
+        <a href="mailto:5minbke@gmail.com"
+           style="color:#d47791;font-weight:800;">
+          5minbke@gmail.com
+        </a>
+      </p>
+    </div>
+
+    <form class="enquiry-form"
+          action="https://formsubmit.co/5minbke@gmail.com"
+          method="POST">
+
+      <input type="hidden" name="_subject"
+             value="New Business Enquiry - 5 Min Bke">
+
+      <input type="hidden" name="_captcha" value="true">
+
+      <input type="hidden" name="_template" value="table">
+
+      <h3>Send us an enquiry ✉️</h3>
+
+      <label for="name">Your name *</label>
+      <input type="text"
+             id="name"
+             name="name"
+             placeholder="Enter your name"
+             required>
+
+      <label for="email">Your email *</label>
+      <input type="email"
+             id="email"
+             name="email"
+             placeholder="Enter your email address"
+             required>
+
+      <label for="company">Company / Brand name</label>
+      <input type="text"
+             id="company"
+             name="company"
+             placeholder="Enter company name">
+
+      <label for="type">Enquiry type *</label>
+      <select id="type" name="enquiry_type" required>
+        <option value="">Select enquiry type</option>
+        <option>Advertisement</option>
+        <option>Brand Collaboration</option>
+        <option>Partnership</option>
+        <option>Business Opportunity</option>
+        <option>General Enquiry</option>
+      </select>
+
+      <label for="message">Your message *</label>
+      <textarea id="message"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                required></textarea>
+
+      <button type="submit" class="button button-primary">
+        Send Enquiry →
+      </button>
+
+      <p style="font-size:11px;color:#827575;">
+        Thank you for your interest in 5 Min Bke!
+      </p>
+
+    </form>
+
+  </div>
+
+</section>
+<!-- END ADVERTISE SECTION -->
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container footer-main">
+
+      <a class="brand footer-brand" href="#home">
+        <img src="logo.jpg" alt="">
+        <span>5 Min <b>Bke</b></span>
+      </a>
+
+      <p>Good food. Less time. No big kitchen.</p>
+
+      <nav aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#how">How it works</a>
+        <a href="#about">About</a>
+        <a href="#advertise">Advertise With Us</a>
+      </nav>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> 5 Min Bke. Made with ♡</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+
+  </footer>
+
+  <!-- RECIPE POPUP -->
+  <div class="modal-backdrop" id="recipeModal" hidden>
+
+    <section class="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+      <button class="modal-close" id="closeModal" aria-label="Close recipe">×</button>
+
+      <div class="modal-top">
+        <span id="modalEmoji" class="modal-emoji"></span>
+
+        <div>
+          <span class="eyebrow" id="modalCategory"></span>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDescription"></p>
+
+          <div class="modal-meta">
+            <span id="modalTime"></span>
+            <span id="modalDifficulty"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-columns">
+        <div>
+          <h3>What you'll need</h3>
+          <ul id="modalIngredients"></ul>
+        </div>
+
+        <div>
+          <h3>Let's make it</h3>
+          <ol id="modalSteps"></ol>
+        </div>
+      </div>
+
+      <p class="safety-note">
+        Kitchen reminder: Wash your hands, use clean utensils,
+        and ask an experienced adult for help with hot pans,
+        boiling water and sharp knives.
+      </p>
+
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
